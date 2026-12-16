@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 368" width="840" height="368" font-family="Roboto, Arial, sans-serif">
+<title>Momo home widget in two example wallpaper palettes</title>
+<g transform="translate(0,0)">
+<rect x="0" y="0" width="420" height="368" rx="0" fill="#d4e8dc"/>
+<rect x="24" y="25" width="372" height="318" rx="28" fill="#e9efea"/>
+<g transform="translate(36,32) scale(.46)"><path fill="#23694c" d="M48,29 Q25,28 26,8 Q43,7 48,22 Q53,4 72,5 Q72,25 48,29"/><path fill="#bceaf5" stroke="#143640" stroke-width="3" d="M10,47 C-2,26 19,13 32,28 Q48,23 64,28 C77,13 98,26 86,47 C100,85 71,89 48,89 C25,89 -4,85 10,47Z"/><path fill="#143640" opacity="0.22" d="M13,65a8,5 0,1 0,16 0a8,5 0,1 0,-16 0 M67,65a8,5 0,1 0,16 0a8,5 0,1 0,-16 0"/><path fill="none" stroke="#143640" stroke-linecap="round" stroke-width="6" d="M30,51v6 M66,51v6"/><path fill="none" stroke="#143640" stroke-width="3.5" stroke-linecap="round" d="M40,64 Q44,71 48,64 Q52,71 56,64"/><path fill="none" stroke="#143640" stroke-width="2.5" d="M17,52a13,12 0,1 0,26 0a13,12 0,1 0,-26 0 M53,52a13,12 0,1 0,26 0a13,12 0,1 0,-26 0 M43,51h10"/></g>
+<text x="88" y="52" fill="#191d1a" font-size="17" font-weight="600">Up next</text>
+<text x="88" y="70" fill="#414944" font-size="12" font-weight="400">3 items</text>
+<rect x="320" y="37" width="66" height="34" rx="17" fill="#d2e8da"/><text x="338" y="59" fill="#263e33" font-size="14" font-weight="500">All  ▾</text>
+<g transform="translate(34,78)"><rect x="0" y="0" width="352" height="66" rx="20" fill="#b2efd1"/><text x="14" y="28" fill="#043824" font-size="17" font-weight="600">Microprocessor Assignment 2</text><text x="14" y="48" fill="#043824" font-size="13" font-weight="400">Today · 6:00 PM</text></g>
+<g transform="translate(34,148)"><rect x="0" y="0" width="352" height="66" rx="18" fill="#ffffff"/><text x="14" y="28" fill="#191d1a" font-size="15" font-weight="600">Operating Systems Quiz 3</text><text x="14" y="48" fill="#414944" font-size="13" font-weight="400">Tomorrow · 9:00 AM</text></g>
+<g transform="translate(34,218)"><rect x="0" y="0" width="352" height="66" rx="18" fill="#ffffff"/><text x="14" y="28" fill="#191d1a" font-size="15" font-weight="600">Software Eng. Assignment</text><text x="14" y="48" fill="#414944" font-size="13" font-weight="400">Fri 18 Dec · 11:59 PM</text></g>
+<rect x="34" y="290" width="352" height="48" rx="24" fill="#23694c"/><text x="53" y="320" fill="#ffffff" font-size="16" font-weight="500">Ask Momo…</text>
+</g>
+<g transform="translate(420,0)">
+<rect x="0" y="0" width="420" height="368" rx="0" fill="#1b1926"/>
+<rect x="24" y="25" width="372" height="318" rx="28" fill="#24232b"/>
+<g transform="translate(36,32) scale(.46)"><path fill="#cbbcff" d="M48,29 Q25,28 26,8 Q43,7 48,22 Q53,4 72,5 Q72,25 48,29"/><path fill="#643b4d" stroke="#ffdae8" stroke-width="3" d="M10,47 C-2,26 19,13 32,28 Q48,23 64,28 C77,13 98,26 86,47 C100,85 71,89 48,89 C25,89 -4,85 10,47Z"/><path fill="#ffdae8" opacity="0.22" d="M13,65a8,5 0,1 0,16 0a8,5 0,1 0,-16 0 M67,65a8,5 0,1 0,16 0a8,5 0,1 0,-16 0"/><path fill="none" stroke="#ffdae8" stroke-linecap="round" stroke-width="6" d="M30,51v6 M61,55l8,-4"/><path fill="none" stroke="#ffdae8" stroke-width="3.5" stroke-linecap="round" d="M40,64 Q44,71 48,64 Q52,71 56,64"/></g>
+<text x="88" y="52" fill="#e8e3ed" font-size="17" font-weight="600">Up next</text>
+<text x="88" y="70" fill="#cac4d1" font-size="12" font-weight="400">3 items</text>
+<rect x="320" y="37" width="66" height="34" rx="17" fill="#494457"/><text x="338" y="59" fill="#e6dff6" font-size="14" font-weight="500">All  ▾</text>
+<g transform="translate(34,78)"><rect x="0" y="0" width="352" height="66" rx="20" fill="#493f72"/><text x="14" y="28" fill="#e8deff" font-size="17" font-weight="600">Microprocessor Assignment 2</text><text x="14" y="48" fill="#e8deff" font-size="13" font-weight="400">Today · 6:00 PM</text></g>
+<g transform="translate(34,148)"><rect x="0" y="0" width="352" height="66" rx="18" fill="#100f15"/><text x="14" y="28" fill="#e8e3ed" font-size="15" font-weight="600">Operating Systems Quiz 3</text><text x="14" y="48" fill="#cac4d1" font-size="13" font-weight="400">Tomorrow · 9:00 AM</text></g>
+<g transform="translate(34,218)"><rect x="0" y="0" width="352" height="66" rx="18" fill="#100f15"/><text x="14" y="28" fill="#e8e3ed" font-size="15" font-weight="600">Software Eng. Assignment</text><text x="14" y="48" fill="#cac4d1" font-size="13" font-weight="400">Fri 18 Dec · 11:59 PM</text></g>
+<rect x="34" y="290" width="352" height="48" rx="24" fill="#cbbcff"/><text x="53" y="320" fill="#33275b" font-size="16" font-weight="500">Ask Momo…</text>
+</g>
+</svg>

@@ -4,6 +4,10 @@ Android source prototype. No prebuilt APK or Gradle wrapper. The pure Java match
 
 ## Pixel home screen
 
+![Light green and dark violet study widget examples](docs/widget.svg)
+
+*Layout illustration using the app’s avatar vectors and sample announcements. Pixel supplies the actual colors and typography.*
+
 Long-press a blank space, choose Widgets, and drag Momo onto the home screen. Start at 4 × 3. The launcher selects one, two or three rows based on the available height. Momo uses Android 15+ Material color roles, light and dark resources, the system widget radius and a monochrome adaptive icon. Enable themed icons in Pixel Wallpaper & style to tint the launcher icon.
 
 - Tap Ask Momo to type, the sprout bear for upcoming work, or the bear inside the panel for the next 48 hours. Ask “What quizzes do I have due tomorrow?” for local filtered results. Other questions can use Gemini Nano with matching excerpts.
@@ -57,5 +61,6 @@ Dates use device local time, first recognized date only, day/month order. Kal is
 
     javac --release 17 -d classes app/src/main/java/local/momo/Index.java app/src/main/java/local/momo/Study.java app/src/main/java/local/momo/Agenda.java Check.java
     java -cp classes local.momo.Check
+
 
 
