@@ -1,0 +1,15 @@
+# Android and local development
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+.env
+classes/
+*.class
+*.db
+*.db-*
