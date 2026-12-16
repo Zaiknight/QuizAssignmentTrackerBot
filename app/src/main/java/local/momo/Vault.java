@@ -29,7 +29,9 @@ final class Vault extends SQLiteOpenHelper {
         if(body.isBlank()||(!pin&&time<System.currentTimeMillis()-30L*86400000))return -1;
         ContentValues v=new ContentValues();
         v.put("source",source);v.put("body",body);v.put("stamp",time);v.put("pin",pin?1:0);
-        return getWritableDatabase().insertWithOnConflict("inbox",null,v,SQLiteDatabase.CONFLICT_IGNORE);
+        long id=getWritableDatabase().insertWithOnConflict("inbox",null,v,SQLiteDatabase.CONFLICT_IGNORE);
+        if(id>0)MomoWidget.changed(app);
+        return id;
     }
     Index find(long id){
         try(Cursor c=getReadableDatabase().rawQuery("SELECT * FROM inbox WHERE id=?",new String[]{""+id})){
@@ -47,6 +49,10 @@ final class Vault extends SQLiteOpenHelper {
         }
         return list;
     }
-    void remove(long id){getWritableDatabase().delete("inbox",id<0?null:"id="+id,null);}
+    void remove(long id){
+        getWritableDatabase().delete("inbox",id<0?null:"id="+id,null);
+        SharedPreferences.Editor e=MomoWidget.prefs(app).edit();
+        if(id<0)e.clear();else e.remove("done:"+id);
+        e.apply();MomoWidget.changed(app);
+    }
 }
-

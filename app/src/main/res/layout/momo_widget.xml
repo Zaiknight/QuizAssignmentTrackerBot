@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/shell" android:paddingHorizontal="10dp" android:paddingVertical="5dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+        <ImageView android:id="@+id/avatar" android:layout_width="48dp" android:layout_height="48dp" android:padding="2dp" android:src="@drawable/momo_happy" android:contentDescription="Ask Momo"/>
+        <LinearLayout android:id="@+id/open" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="Up next" android:textColor="@color/ink" android:textSize="17sp" android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/count" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="Study priorities" android:textColor="@color/muted" android:textSize="12sp" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/filter" android:layout_width="wrap_content" android:layout_height="48dp" android:paddingVertical="7dp">
+            <TextView android:id="@+id/chip" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingHorizontal="12dp" android:background="@drawable/chip" android:textColor="@color/on_pill" android:text="All  ▾" android:textSize="13sp" android:maxLines="1" android:fontFamily="sans-serif-medium"/>
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/task0" android:background="@drawable/lead" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="3dp" android:paddingHorizontal="14dp" android:gravity="center_vertical" android:orientation="vertical">
+        <TextView android:id="@+id/name0" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="Your study list" android:textColor="@color/on_soft" android:textSize="17sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/date0" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="Tap to get started" android:textColor="@color/on_soft" android:textSize="13sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/task1" android:background="@drawable/row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="3dp" android:paddingHorizontal="14dp" android:gravity="center_vertical" android:orientation="vertical" android:visibility="gone">
+        <TextView android:id="@+id/name1" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="" android:textColor="@color/ink" android:textSize="15sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/date1" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="" android:textColor="@color/muted" android:textSize="13sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/task2" android:background="@drawable/row" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="3dp" android:paddingHorizontal="14dp" android:gravity="center_vertical" android:orientation="vertical" android:visibility="gone">
+        <TextView android:id="@+id/name2" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="" android:textColor="@color/ink" android:textSize="15sp" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/date2" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="" android:textColor="@color/muted" android:textSize="13sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/ask" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:paddingHorizontal="19dp" android:background="@drawable/ask" android:text="Ask Momo…" android:fontFamily="sans-serif-medium" android:textColor="@color/on_accent" android:textSize="16sp" android:maxLines="1"/>
+        <ImageView android:id="@+id/next" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="6dp" android:padding="12dp" android:background="@drawable/chip" android:src="@drawable/next_page" android:contentDescription="Next priorities"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,21 @@
+<resources>
+    <color name="surface">@android:color/system_surface_container_light</color>
+    <color name="panel">@android:color/system_surface_container_lowest_light</color>
+    <color name="ink">@android:color/system_on_surface_light</color>
+    <color name="muted">@android:color/system_on_surface_variant_light</color>
+    <color name="accent">@android:color/system_primary_light</color>
+    <color name="on_accent">@android:color/system_on_primary_light</color>
+    <color name="soft">@android:color/system_primary_container_light</color>
+    <color name="on_soft">@android:color/system_on_primary_container_light</color>
+    <color name="pill">@android:color/system_secondary_container_light</color>
+    <color name="on_pill">@android:color/system_on_secondary_container_light</color>
+    <color name="pet">@android:color/system_tertiary_container_light</color>
+    <color name="face">@android:color/system_on_tertiary_container_light</color>
+    <style name="AskTheme" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+    </style>
+</resources>

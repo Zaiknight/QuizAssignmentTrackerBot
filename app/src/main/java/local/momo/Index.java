@@ -9,12 +9,13 @@ final class Index {
     static final Pattern STUDY = words("quiz(?:zes)?|tests?|exams?|papers?|midterms?|mids?|finals?|syllabus|viva|date ?sheet|assignments?|labs?|cep|marks|seating|portion|parcha|imtihaan");
     static final Pattern CHANGE = words("extended|extension|cancel(?:led|ed)?|postponed?|rescheduled?|moved|shifted|correction|updated?|instead|delayed|nahi|no quiz");
     static final Pattern OTHER = words("appointments?|doctor|dentist|clinic|hospital|deadline|due|submit|submission|meeting|class|interview|urgent|reminder|location|address|maps|pickup");
-    static final Pattern DATE = words("(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* +[0-3]?\\d(?:st|nd|rd|th)?(?:,? +20\\d\\d)?|tomorrow|tmrw|tmr|today|tonight|kal|aaj|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?|[0-3]?\\d(?:st|nd|rd|th)?(?:[/-][01]?\\d| +(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)(?:[ /-]+20\\d\\d)?");
+    static final Pattern DATE = words("day after tomorrow|in (?:two|2) days|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* +[0-3]?\\d(?:st|nd|rd|th)?(?:,? +20\\d\\d)?|tomorrow|tmrw|tmr|today|tonight|kal|aaj|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?|[0-3]?\\d(?:st|nd|rd|th)?(?:[/-][01]?\\d| +(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)(?:[ /-]+20\\d\\d)?");
     static Pattern words(String s){ return Pattern.compile("\\b(?:"+s+")\\b",Pattern.CASE_INSENSITIVE); }
     static LocalDate date(String body, LocalDate sent){
         Matcher m=DATE.matcher(body.toLowerCase(Locale.ROOT));
         if(!m.find())return null;
         String s=m.group();
+        if(s.equals("day after tomorrow")||s.startsWith("in "))return sent.plusDays(2);
         if(s.matches("tomorrow|tmrw|tmr|kal"))return sent.plusDays(1);
         if(s.matches("today|tonight|aaj"))return sent;
         for(DayOfWeek d:DayOfWeek.values())
@@ -62,6 +63,3 @@ final class Index {
         return hits*20+(wanted!=null && wanted.equals(day)?15:0)+(change?9:0)+(exam?6:0)+(other?5:0)+(day!=null?3:0)+(pin?1:0);
     }
 }
-
-
-

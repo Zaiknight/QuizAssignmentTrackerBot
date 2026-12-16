@@ -54,17 +54,11 @@ public class Home extends Activity {
         root=stack(false);root.setPadding(dp(14),dp(16),dp(14),dp(30));page.addView(root);
         setContentView(page);
         LinearLayout head=stack(true);root.addView(head);
-        head.addView(new View(this){
-            protected void onDraw(Canvas c){
-                Paint p=new Paint(1);c.scale(getWidth()/90f,getHeight()/90f);
-                p.setColor(0xff9ddcb7);c.drawCircle(20,25,14,p);c.drawCircle(70,25,14,p);
-                c.drawRoundRect(6,18,84,81,31,31,p);p.setColor(ink);
-                for(int x:new int[]{31,59})c.drawOval(x-3,42,x+3,51,p);
-                p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(3);c.drawArc(39,46,51,57,10,160,false,p);
-                p.setStyle(Paint.Style.FILL);p.setColor(0xffee9c87);
-                for(int x:new int[]{22,68})c.drawOval(x-6,53,x+6,59,p);
-            }
-        },dp(76),dp(76));
+        ImageView mascot=new ImageView(this);
+        mascot.setImageResource(R.drawable.momo_happy);
+        mascot.setContentDescription("Open quick questions");
+        mascot.setOnClickListener(v->startActivity(new Intent(this,QuickAsk.class)));
+        head.addView(mascot,dp(68),dp(68));
         LinearLayout intro=stack(false);head.addView(intro);
         label(intro,"Momo",27,ink).setTypeface(Typeface.DEFAULT_BOLD);
         label(intro,"Your private study partner",14,green);
@@ -111,6 +105,14 @@ public class Home extends Activity {
         allow.setVisibility(Alerts.enabled(this)?View.GONE:View.VISIBLE);
         Vault.io.execute(()->Alerts.refresh(this));
         selected=getIntent().getLongExtra("entry",-1);
+        if(selected>0&&getIntent().getBooleanExtra("edit",false)){
+            getIntent().removeExtra("edit");
+            long id=selected;
+            Vault.io.execute(()->{
+                Index item=vault.find(id);
+                if(item!=null)runOnUiThread(()->{if(!isDestroyed())editTime(item,Alerts.time(this,id));});
+            });
+        }
         if(selected>0){runQuery("Announcement",false);return;}
         runQuery("Important",false);
     }
@@ -166,6 +168,9 @@ public class Home extends Activity {
         }).setNegativeButton("Cancel",null).show();
     }
     void runQuery(String input,boolean ai){
+        if(ai&&Agenda.structured(input)&&!input.equals("Study")){
+            startActivity(new Intent(this,QuickAsk.class).putExtra("question",input));return;
+        }
         int token=++version;
         long target=selected;
         boolean study=focus.isChecked();
@@ -225,5 +230,3 @@ public class Home extends Activity {
         });
     }
 }
-
-

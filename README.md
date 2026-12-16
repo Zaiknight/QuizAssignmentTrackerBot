@@ -2,6 +2,21 @@
 
 Android source prototype. No prebuilt APK or Gradle wrapper. The pure Java matching tests ran successfully. Build, permission behavior, model availability and notification layouts still require device validation.
 
+## Pixel home screen
+
+Long-press a blank space, choose Widgets, and drag Momo onto the home screen. Start at 4 × 3. The launcher selects one, two or three rows based on the available height. Momo uses Android 15+ Material color roles, light and dark resources, the system widget radius and a monochrome adaptive icon. Enable themed icons in Pixel Wallpaper & style to tint the launcher icon.
+
+- Tap Ask Momo to type, the sprout bear for upcoming work, or the bear inside the panel for the next 48 hours. Ask “What quizzes do I have due tomorrow?” for local filtered results. Other questions can use Gemini Nano with matching excerpts.
+- Tap All to cycle Today, Quizzes, Tomorrow and All. The arrow advances through longer lists. Tap Up next to manage sources and notes. Each widget keeps its own filter.
+- Tap a task to see the original text, priority breakdown and reminder controls. Mark done hides this copy and clears its reminder. Swipe the shortcut strip to Done to restore it without a reminder. Course weights is in the same strip and in task details.
+- The widget exposes derived course, task type, number and date on your home screen. Raw text stays in the app. The widget refreshes after capture or edits and requests periodic refresh every 30 minutes. Android can defer updates.
+
+### Priority rules
+
+Today scores 80, tomorrow 60, two days out 40, later this week (within seven days) 25, later dates 10 and unknown dates 0. A selected course adds 8, an exam 5 or quiz 3, and a clear time within three hours adds 6. Microprocessor starts selected. This score represents urgency and preference, not academic marks. Unknown dates stay for review for up to two calendar days. Imminent includes the next 48 hours, with untimed tasks today and tomorrow included. Conflicting announcements may need manual review.
+
+Try saving notes for “Micro assignment due today” and “Software assignment due in two days”. Check their order. Switch wallpaper palettes and dark mode, resize the widget, change filters and submit a question. Verify that the launcher icon and widget follow the system palette.
+
 ## Study partner update
 
 Momo reads visible notification text from regular WhatsApp, Microsoft Outlook and Microsoft Teams in the same Android profile. This includes personal messages from those apps. It does not sign into accounts, fetch email bodies, inspect attachments or sync the Teams assignments list. Hidden previews, grouped summaries, muted conversations and managed profile policy can leave gaps.
@@ -40,6 +55,7 @@ Dates use device local time, first recognized date only, day/month order. Kal is
 
 ## Re-run the matcher tests
 
-    javac --release 17 -d classes app/src/main/java/local/momo/Index.java app/src/main/java/local/momo/Study.java Check.java
+    javac --release 17 -d classes app/src/main/java/local/momo/Index.java app/src/main/java/local/momo/Study.java app/src/main/java/local/momo/Agenda.java Check.java
     java -cp classes local.momo.Check
+
 
