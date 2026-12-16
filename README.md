@@ -1,6 +1,22 @@
 # Momo for Pixel 10
 
-Android source prototype. No prebuilt APK or Gradle wrapper. The pure Java matching tests ran successfully. Build, permission behavior, model availability and notification layouts still require device validation.
+[Download Momo.apk](https://github.com/Zaiknight/QuizAssignmentTrackerBot/releases/latest/download/Momo.apk) · [Latest release](https://github.com/Zaiknight/QuizAssignmentTrackerBot/releases/latest) · [Build status](https://github.com/Zaiknight/QuizAssignmentTrackerBot/actions/workflows/android.yml)
+
+## Install once and update in place
+
+Open the signed **Momo.apk** on your Pixel. If prompted, allow installation from your browser. Set up notification access and your widget once. Use the release APK for your everyday install. The unsigned Actions artifact is for the signing job only. Development builds use a separate app ID and storage.
+
+After a change on main, open **GitHub updates** in Momo. **View release** opens GitHub so you can compare the installed version with the latest title. **Download APK** opens the latest signed file. Open it and tap **Update**. Never uninstall to fix a failed update. Uninstalling clears the local inbox. If Android refuses an update, check the version and signing certificate first.
+
+Momo sends only a fixed GitHub URL to your browser when you tap a link. It has no internet or installer permission. Updates require your confirmation. For release notifications, use GitHub’s Watch menu and select Custom → Releases.
+
+## Release setup for the repository owner
+
+Run [Setup-Momo.ps1](Setup-Momo.ps1) once in Windows PowerShell with GitHub CLI and a JDK installed. It signs you into GitHub if necessary, creates a password-protected JKS key in your home directory under `.momo/release.jks`, uploads its Base64 value and password to the Actions secrets `MOMO_KEYSTORE` and `MOMO_PASSWORD`, and requests a build on main. Back up the key securely and store the password separately. Keep both private. Do not generate a new key for updates. If setup stops after generating the key, restore the missing secrets from that same key and password and run Android build manually.
+
+Pushes to main that change the app, build settings, tests or workflow start Android build. A separate job signs the tested build, verifies the package, version and certificate, then publishes an APK and SHA-256 checksum. The version code is 1000 plus the workflow run number. Keep the workflow path and numbering stable. Only grant write access to trusted maintainers who can change workflows. Until signing is set up, the publish step stops and download links are unavailable.
+
+To test an update, install a release, save a note, change exam mode, schedule a reminder and add the widget. Run Android build again on main, click Download APK in the installed app and choose Update. Check the new version, note, preferences, widget, notification access and reminder delivery. Device behavior, model availability and notification layouts still require Pixel validation.
 
 ## Pixel home screen
 
@@ -61,6 +77,3 @@ Dates use device local time, first recognized date only, day/month order. Kal is
 
     javac --release 17 -d classes app/src/main/java/local/momo/Index.java app/src/main/java/local/momo/Study.java app/src/main/java/local/momo/Agenda.java Check.java
     java -cp classes local.momo.Check
-
-
-

@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -25,11 +28,86 @@ jobs:
         run: |
           javac --release 17 -d classes app/src/main/java/local/momo/{Index,Study,Agenda}.java Check.java
           java -cp classes local.momo.Check
-      - name: Assemble Android app
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Assemble unsigned release
+        run: gradle --no-daemon -PmomoBuild="$GITHUB_RUN_NUMBER" :app:assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: momo-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7
+          name: unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          retention-days: 1
           if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.repository == 'Zaiknight/QuizAssignmentTrackerBot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      TAG: v0.4.${{ github.run_number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Sign and verify the Android package
+        id: sign
+        env:
+          MOMO_KEYSTORE: ${{ secrets.MOMO_KEYSTORE }}
+          MOMO_PASSWORD: ${{ secrets.MOMO_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/momo.jks"
+          trap 'rm -f "$key"' EXIT
+          if [[ -z "$MOMO_KEYSTORE" && -z "$MOMO_PASSWORD" ]]; then
+            echo "::warning::Test signing only. Run Setup-Momo.ps1 once to enable publishing."
+            export MOMO_PASSWORD=$(openssl rand -hex 24)
+            keytool -genkeypair -keystore "$key" -storetype JKS -alias momo -keyalg RSA \
+              -validity 1 -dname CN=Test -storepass:env MOMO_PASSWORD -keypass:env MOMO_PASSWORD
+          elif [[ -z "$MOMO_KEYSTORE" || -z "$MOMO_PASSWORD" ]]; then
+            echo "::error::Incomplete signing configuration"
+            exit 1
+          else
+            printf '%s' "$MOMO_KEYSTORE" | base64 --decode > "$key"
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          unset MOMO_KEYSTORE
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1)
+          "$tools/apksigner" sign --ks "$key" --ks-type JKS --ks-key-alias momo \
+            --ks-pass env:MOMO_PASSWORD --key-pass env:MOMO_PASSWORD \
+            --out Momo.apk app-release-unsigned.apk
+          unset MOMO_PASSWORD
+          "$tools/apksigner" verify --print-certs Momo.apk > cert.txt
+          "$tools/aapt" dump badging Momo.apk > info.txt
+          grep -F "package: name='local.momo' versionCode='$((1000 + GITHUB_RUN_NUMBER))' versionName='${TAG#v}'" info.txt
+          if grep -Eq 'android.permission.(INTERNET|REQUEST_INSTALL_PACKAGES)|application-debuggable' info.txt; then
+            echo "::error::Unexpected network, installer or debug access"
+            exit 1
+          fi
+          sha256sum Momo.apk > Momo.apk.sha256
+          echo "TOOLS=$tools" >> "$GITHUB_ENV"
+      - name: Publish only newer builds with the same certificate
+        if: steps.sign.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GH_REPO/releases" --jq '[.[] | select(.draft == false and .prerelease == false)][0].tag_name // empty')
+          if [[ -n "$latest" ]]; then
+            gh release download "$latest" -p Momo.apk -D previous
+            "$TOOLS/apksigner" verify --print-certs previous/Momo.apk > old-cert.txt
+            grep '^Signer #1 certificate SHA-256 digest:' cert.txt > signer.txt
+            grep '^Signer #1 certificate SHA-256 digest:' old-cert.txt > old-signer.txt
+            diff -u old-signer.txt signer.txt
+            "$TOOLS/aapt" dump badging previous/Momo.apk > previous.txt
+            old=$(sed -n "s/^package: name='local.momo' versionCode='\\([0-9]*\\)'.*/\\1/p" previous.txt)
+            [[ "$old" =~ ^[0-9]+$ ]]
+            if (( old >= 1000 + GITHUB_RUN_NUMBER )); then
+              echo "An equal or newer build is already published."
+              exit 0
+            fi
+          fi
+          gh release create "$TAG" Momo.apk Momo.apk.sha256 --target "$GITHUB_SHA" --latest \
+            --title "Momo $TAG" --notes "Open Momo.apk on your Pixel. Choose Update if already installed. Keep Momo installed to preserve your data. Build from $GITHUB_SHA."

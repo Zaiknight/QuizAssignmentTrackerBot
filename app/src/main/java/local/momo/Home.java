@@ -96,6 +96,7 @@ public class Home extends Activity {
                     runOnUiThread(()->Toast.makeText(this,message,Toast.LENGTH_LONG).show());
                 });
             }).show());
+        button(root,"GitHub updates  ·  v"+BuildConfig.VERSION_NAME,this::updates);
         results=stack(false);root.addView(results);
     }
     protected void onResume(){
@@ -145,6 +146,26 @@ public class Home extends Activity {
                 runQuery("Reminders",false);
             });
         });
+    }
+    void updates(){
+        AlertDialog.Builder dialog=new AlertDialog.Builder(this)
+            .setTitle("Momo v"+BuildConfig.VERSION_NAME)
+            .setNegativeButton("Close",null);
+        if(BuildConfig.DEBUG){
+            dialog.setMessage("This debug copy uses separate storage. Install Momo.apk from GitHub for regular updates.");
+        }else{
+            dialog.setMessage("Compare your version with the latest release on GitHub. If it is newer, open Momo.apk and choose Update. Keep Momo installed to retain your notes and settings.")
+                .setPositiveButton("Download APK",(d,w)->openRelease("/download/Momo.apk"));
+        }
+        dialog.setNeutralButton("View release",(d,w)->openRelease("")).show();
+    }
+    void openRelease(String suffix){
+        String url="https://github.com/Zaiknight/QuizAssignmentTrackerBot/releases/latest"+suffix;
+        try{
+            startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url)));
+        }catch(ActivityNotFoundException e){
+            Toast.makeText(this,"Open the Momo release in a web browser.",Toast.LENGTH_LONG).show();
+        }
     }
     void privacy(){
         new AlertDialog.Builder(this).setTitle("Your notification access")

@@ -1,13 +1,21 @@
 plugins { id 'com.android.application' version '8.13.2' }
+def buildNumber = providers.gradleProperty('momoBuild').orElse('0').get().toInteger()
 android {
+    buildFeatures { buildConfig = true }
     namespace 'local.momo'
     compileSdk 36
     defaultConfig {
         applicationId 'local.momo'
         minSdk 35
         targetSdk 36
-        versionCode 3
-        versionName '0.3'
+        versionCode 1000 + buildNumber
+        versionName "0.4.${buildNumber}"
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
